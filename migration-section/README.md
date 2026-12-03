@@ -73,13 +73,15 @@ $field(J, rank: #1, source: "b") = derivative(t) field(P, rank: #1)$
 
 `source-section.tex` 和旧样本的 `source-excerpts.tex` 只是原文摘录，不是独立 LaTeX 工程。项目配置将这两个精确文件名按纯文本打开，避免 texlab 把缺少原论文导言区和 bib 配置的摘录报为 `Undefined reference`。这不关闭 Typst 或其他 LaTeX 文件的诊断；已打开的摘录需关闭再打开以重新识别语言。
 
-请将 `modern-nju-thesis` 文件夹作为 Zed 工程打开。仓库的 `.zed/settings.json` 将 Tinymist 诊断入口固定为 `migration-section/main.typ`。项目任务 `Migration sample: save and open PDF` 先保存当前文件，再调用 `scripts/zed-save-open.ps1` 确保源码映射桥接运行，等待 PDF 和映射就绪，按 Zed 光标位置正向搜索到 Sumatra。编译和映射使用同一个 Tinymist 0.15.12（内嵌 Typst 0.15.1）。没有 Zed 光标环境的手动运行只打开文档。
+请将 `modern-nju-thesis` 文件夹作为 Zed 工程打开。仓库的 `.zed/settings.json` 将 Tinymist 诊断入口固定为 `migration-section/main.typ`。项目任务 `Migration sample: save and open PDF` 先保存当前文件，再由 `node.exe` 直接运行相邻桥接的 `save-jump`，等待 PDF 和映射就绪，按 Zed 光标位置正向搜索到 Sumatra。编译和映射使用同一个 Tinymist 0.15.12（内嵌 Typst 0.15.1）。
 
-当前机器的 Typst Ctrl+S 原本绑定全局任务 `Typst / Sumatra: save and jump`，使用了旧论文配置。该任务现已转接到此脚本，保留 `save: current`，所以 Ctrl+S 会执行完整的保存、编译、打开流程。对本工程以外的文件仍转交原桥接命令。全局 tasks 修改前已在 `%APPDATA%/Zed` 备份。其他机器可从命令面板运行上述项目任务，并按需绑定 Ctrl+S；仓库不会自动改写其他机器的全局快捷键。
+当前机器的 Typst Ctrl+S 绑定全局任务 `Typst / Sumatra: save and jump`，已转接到 Node `save-jump`，保留 `save: current`。对本工程以外的文件路由到原论文配置。全局 tasks 修改前已在 `%APPDATA%/Zed` 备份。其他机器可从命令面板运行上述项目任务，并按需绑定 Ctrl+S；仓库不会自动改写其他机器的全局快捷键。
+
+保存跳转的常用路径不启动 PowerShell/cmd.exe，也不重复启动两个 Node 客户端。任务的 `shell.with_arguments` 直接指定 `node.exe`；`command` 为显示标记，Zed 追加的参数作为脚本尾部参数处理，不执行 shell 文本。`reveal: never` 避免打开终端面板；成功后隐藏任务标签。错误可手动查看任务终端和桥接日志。
 
 Tinymist 的自动 PDF 导出设为 `never`，诊断照常运行，由常驻桥接独占发布 PDF 和 SyncTeX，避免两个编译器同时写同一文件。`build/section.synctex`、`section.sync.json`、`section.records.local.json` 是必要的定位数据；只保留 PDF 不能反查源码。桥接日志在 `build/section.watch*.log`（当前手动启动实例也可能位于相邻桥接项目 `.runtime/section-watch*.log`），光标跳转日志在相邻工程 `.runtime/forward.log`。首次加入配置后，如旧诊断未清除，执行 Zed 的 `editor: restart language server` 或重新打开工程。
 
-当前机器的脚本使用相邻桥接项目 `.runtime/reference-repos/compiler/tinymist-0.15.12.exe`；它是 Zed 安装版本的同内容副本，增加 `.exe` 扩展名供 Node 启动。可用 `TINYMIST_SECTION_COMPILER` 指定其他位置的同版本 Tinymist。脚本从原桥接 `thesis.local.json` 读取 Python、Poppler 和 Zed 路径，将样本配置写入忽略目录 `build/section.local.json`。`ignorePaths` 排除两个 build 目录，避免生成的 JSON 索引触发编译循环。
+首次配置仍可手动运行 `scripts/zed-save-open.ps1`：它从原桥接 `thesis.local.json` 读取 Python、Poppler 和 Zed 路径，将样本配置写入忽略目录 `build/section.local.json`。配置默认使用相邻桥接项目 `.runtime/reference-repos/compiler/tinymist-0.15.12.exe`；它是 Zed 安装版本的同内容副本，增加 `.exe` 扩展名供 Node 启动。首次配置时可用 `TINYMIST_SECTION_COMPILER` 指定同版本 Tinymist 路径。`ignorePaths` 排除两个 build 目录，避免 JSON 索引触发编译循环。PowerShell 仅用于这类一次性配置，不再参与 Ctrl+S 热路径。
 
 在专用 Sumatra 中双击**实际正文文字**反查。正文、公式内的原始文字和脚注正文已经做了真实 SyncTeX 往返测试。PDF 文字块可能覆盖整句中文，所以返回附近列，不能承诺逐字精确。`field` 等函数生成的部分字形可能回到 `extensions/semantics.typ` 的定义位置；自动编号和“返回”文字可能没有源码 span。这里是 Typst 生成内容的定位边界，不应伪装成某一处正文坐标。正文中的引用导航与编辑器源码同步是两套独立功能。
 
