@@ -3,3 +3,4 @@
 /migration-pilot/assets/*.png
 /migration-pilot/assets/*.svg
 __pycache__/
+/migration-section/build/

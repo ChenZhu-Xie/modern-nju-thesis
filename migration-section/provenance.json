@@ -1,0 +1,67 @@
+{
+  "source": "docs/chapters/chapter2.tex",
+  "lines": [
+    93,
+    148
+  ],
+  "source_sha256": "0538faaf9fab0baf9d4b928f29005a0fe562f9b1040ebc3737839b32a1621a96",
+  "bibliography_keys": [
+    "langeMultipoleTheoryHehl2015",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "delangeTranslationalInvariancePost2012",
+    "chen-zhuChenZhuxieUndergraduate_courses2024",
+    "grahamMultipoleSolutionMacroscopic2000",
+    "anelliOriginDependenceMaterial2015",
+    "bethuneOpticalQuadrupoleSumfrequency1976"
+  ],
+  "explicit_citation_repairs": {
+    "OriginDependenceMaterial": "anelliOriginDependenceMaterial2015"
+  },
+  "labels": [
+    "ssec:PMQN",
+    "eq:p=f+b",
+    "eq:P-b",
+    "eq:p-b",
+    "eq:j-fbem",
+    "eq:j=f+b",
+    "eq:b=e+m",
+    "eq:J-em",
+    "eq:J-e",
+    "eq:j-e",
+    "eq:J-m",
+    "eq:j-m",
+    "eq:PQMON",
+    "eq:J-b",
+    "eq:j-b"
+  ],
+  "footnotes": 4,
+  "formula_rows": 15,
+  "reference_occurrences": [
+    "eq:Div-E",
+    "eq:Div-e",
+    "hook:2bar",
+    "hook:3bar",
+    "eq:Curl-B",
+    "eq:Div-e",
+    "eq:b=e+m",
+    "eq:b=e+m",
+    "eq:J-e",
+    "eq:J-m"
+  ],
+  "citation_occurrences": [
+    "langeMultipoleTheoryHehl2015",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "delangeTranslationalInvariancePost2012",
+    "chen-zhuChenZhuxieUndergraduate_courses2024",
+    "langeMultipoleTheoryHehl2015",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "delangeTranslationalInvariancePost2012",
+    "chen-zhuChenZhuxieUndergraduate_courses2024",
+    "grahamMultipoleSolutionMacroscopic2000",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "anelliOriginDependenceMaterial2015",
+    "bethuneOpticalQuadrupoleSumfrequency1976"
+  ]
+}

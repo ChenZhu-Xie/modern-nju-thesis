@@ -18,6 +18,7 @@
   body
 }
 #let grouped(body) = math.overline(body)
+#let phantom(body) = hide(body)
 #let crystal-frame(body) = math.underline(body)
 #let other-frame(body) = math.attach(math.limits(body, inline: true), b: independent[$tilde.op$])
 #let proper-frame(body) = math.attach(math.limits(body, inline: true), b: independent[$circle.small$])

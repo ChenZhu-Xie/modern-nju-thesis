@@ -1,0 +1,56 @@
+\marginLeft[-1.5em]{ssec:PMQN}\subsection{$\bar{P},\bar{M}$ 极磁化、$\bar{\bar{Q}},\bar{\bar{N}}$ 多极理论}\label{ssec:PMQN}
+
+在\textcolor{Maroon}{高斯定律（电）} \bref{eq:Div-E} 和\textcolor{Maroon}{电荷守恒}定律 \bref{eq:Div-e} 中，总电荷源 ${\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 分为自由电荷源 ${\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}$ 和束缚电荷源 ${\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}$\cite{langeMultipoleTheoryHehl2015,raabMultipoleTheoryElectromagnetism2004}，即：
+\abovedisplayskip=5pt
+\belowdisplayskip=5pt
+\begin{align} \label{eq:p=f+b}
+	{\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} = {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} + {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}~,
+\end{align}
+其中，对动态电荷源分布所产生的标势场 $\phi^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$，在场点 $\mathcolor{gray}{\bar{r}}$ 邻域（无须在源分布体系的平衡态附近），进行三元泰勒展开\Footnote{本文将\textcolor{Plum}{多极}、\textcolor{Plum}{非局域}、\textcolor{Plum}{非线性}展开系数，全纳入\textcolor{NavyBlue}{物理量}内，以降低心智负担。}，得束缚电荷体密度 ${\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}$ 的表达式\cite{raabMultipoleTheoryElectromagnetism2004,delangeTranslationalInvariancePost2012,chen-zhuChenZhuxieUndergraduate_courses2024}\Footnote{定义了二、三阶张量 $\bar{\bar{Q}},\bar{\bar{\bar{O}}}$，见 \bref{hook:2bar,hook:3bar}。}：
+\begin{subequations}
+	\abovedisplayskip=-10pt
+\begin{align}
+	\text{wherein}~~~~ {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}} &= -\hspace{0.2em} \mathcolor{gray}{\bar{\nabla} \cdot} \left( \bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \cdots \right) \label{eq:P-b} \\
+	&= -\hspace{0.2em} \mathcolor{gray}{\nabla^\iota} \left( P^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota}} \mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^{\hat{1}}} Q^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota} \hat{1}} \mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{2}}} O^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota} \hat{1} \hat{2}} \mathcolor{gray}{z}} - \cdots \right)~. \label{eq:p-b}
+\end{align}
+\end{subequations}
+
+同样，在安倍环路定律 \bref{eq:Curl-B} 和 \textcolor{Maroon}{电荷守恒}定律 \bref{eq:Div-e} 中，总电流源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 内包含了自由项 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}$ 和束缚项 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}$\cite{langeMultipoleTheoryHehl2015,raabMultipoleTheoryElectromagnetism2004}，而束缚源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}$ 又由电源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}}$ 和磁源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}}$ 构成，即：
+\begin{subequations} \label{eq:j-fbem}
+	\abovedisplayskip=2pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} &= \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} + \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}~, \label{eq:j=f+b} \\ \text{wherein}~~~~ \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}} &= \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}} + \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}}~. \label{eq:b=e+m}
+\end{align}
+\end{subequations}
+其中，考虑有限区域内\textcolor{Plum}{连续}分布的时变电流源所产生的矢势场 $\bar{A}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$，等价于源全集中于其荷心时，在原点处的永久/自发\textcolor{Plum}{多极}矩和（受到外场如 $\bar{E}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 和/或 $\bar{B}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$、应力场 $\bar{T}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 等后反作用出的）感应\textcolor{Plum}{多极}矩（的各项\textcolor{Plum}{多极}展开之和）之和，朝心外某一场点激发的矢势场\cite{raabMultipoleTheoryElectromagnetism2004,delangeTranslationalInvariancePost2012,chen-zhuChenZhuxieUndergraduate_courses2024}，可分别得到束缚电源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}}$ 和磁源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}}$ 体密度：
+\begin{subequations} \label{eq:J-em}
+	\abovedisplayskip=8pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\text{wherein}~~~~ \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}} &= \mathcolor{gray}{\nabla^t} \left( \bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \cdots \right) \label{eq:J-e} \\
+	&= \mathcolor{gray}{\nabla^t} \left( P^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota}\mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^{\hat{1}}} Q^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}} \mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{2}}} O^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}\hat{2}} \mathcolor{gray}{z}} - \cdots \right) \hat{\symup{e}}^i~, \label{eq:j-e} \\
+	\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}} &= \mathcolor{gray}{\bar{\nabla} \times} \left( \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \cdots \right) \label{eq:J-m} \\
+	&= \epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{1}}} \left( M^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2}\mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^{\hat{3}}} N^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2} \mathcolor{gray}{\hat{3}} \mathcolor{gray}{z}} + \cdots \right) \hat{\symup{e}}^i~. \label{eq:j-m}
+\end{align}
+\end{subequations}
+其中，$\bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 为电/磁偶极矩，$\bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 为电/磁四极矩、$\bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 为电八极矩。
+
+然而，在强度\Footnote{相邻阶\textcolor{Plum}{多极}矩的强度比大约为 $10^{-6} = \left( 2\symup{\pi} \big/ 1\symup{\mu}\text{m} \cdot 1\text{\r{A}} \right)^2$。}上，\textcolor{Plum}{多极}矩的正确分组应是\cite{grahamMultipoleSolutionMacroscopic2000}\Footnote{从同阶磁矩弱于电矩、电子受到的电场力是洛伦兹力的c$\big/v$倍的角度，物质 和 CCD（电荷耦合器件）对电场的响应比对同等量级的磁场的响应大（至少对于高频电磁场=光的相互作用）。然而，电四/磁偶极矩的强度和其造成的影响，不一定比电偶极矩的小\cite{raabMultipoleTheoryElectromagnetism2004,OriginDependenceMaterial}，包括其表面效应、响应的\textcolor{Plum}{线性}和\textcolor{Plum}{非线性}行为\cite{bethuneOpticalQuadrupoleSumfrequency1976}。}:
+\begin{subequations}
+	\abovedisplayskip=8pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{1em} &\ll \hspace{1em} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{-2.5em} &&\ll \hspace{1em} \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \label{eq:PQMON} \\
+	\textcolor{Maroon}{\text{电偶极矩}} \hspace{1em} &\ll \hspace{1em} \textcolor{Maroon}{\text{电偶、磁四极矩}} \hspace{-2.5em} &&\ll \hspace{1em} \textcolor{Maroon}{\text{电八、磁四极矩}} ~.
+\end{align}
+\end{subequations}
+相应地将束缚电流源 \bref{eq:b=e+m} 展开并整理为：
+\begin{subequations}
+	\abovedisplayskip=8pt
+	\belowdisplayskip=10pt
+\begin{align}
+\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}} \xrightarrow[\text{\bref{eq:b=e+m}}]{\text{\bref{eq:J-e,eq:J-m}}} \mathcolor{gray}{\nabla^t} \bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} &- \left( \mathcolor{gray}{\bar{\nabla} \cdot} \mathcolor{gray}{\nabla^t} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \times} \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \right) \label{eq:J-b} \\ &+ \left[ \mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \mathcolor{gray}{\nabla^t} \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \times} \left( \mathcolor{gray}{\bar{\nabla} \cdot}  \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \right) \right] - \cdots~, \\
+J^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}} \symup{\iota} \mathcolor{gray}{z}} = \mathcolor{gray}{\nabla^t} P^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota}\mathcolor{gray}{z}} &- \mathcolor{gray}{\nabla^{\hat{1}}} \left( \mathcolor{gray}{\nabla^t} Q^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}} \mathcolor{gray}{z}} - \epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} M^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2}\mathcolor{gray}{z}} \right) \label{eq:j-b} \\ &+ \mathcolor{gray}{\nabla^{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{3}}} \left[ \mathcolor{gray}{\nabla^t} O^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}\hat{3}} \mathcolor{gray}{z}} - \epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} N^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2} \mathcolor{gray}{\hat{3}} \mathcolor{gray}{z}} \right] - \cdots~.
+\end{align}
+\end{subequations}

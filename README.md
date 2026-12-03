@@ -1,5 +1,7 @@
 # 南京大学学位论文 modern-nju-thesis
 
+完整复杂小节迁移与正反链验收见 [migration-section](migration-section/README.md)：包含四个参考仓库的审阅结论、完整多极理论小节和逐项 PDF 链接测试。使用独立 Typst 0.15.1，通过 `just section` / `just section-test` 构建和验证，暂不替换全文。
+
 本地博士论文迁移扩展与 8 页验证样章见 [migration-pilot](migration-pilot/README.md)。扩展独立于上游模板，包含语义化数学、脚注和逐次引用反链；通过 `just pilot` 构建。
 
 南京大学毕业论文（设计）的 Typst 模板，能够简洁、快速、持续生成 PDF 格式的毕业论文。[Typst Universe](https://typst.app/universe/package/modern-nju-thesis)
