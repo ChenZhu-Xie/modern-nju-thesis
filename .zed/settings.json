@@ -1,4 +1,7 @@
 {
+  "file_types": {
+    "Plain Text": ["source-section.tex", "source-excerpts.tex"]
+  },
   "lsp": {
     "tinymist": {
       "initialization_options": {

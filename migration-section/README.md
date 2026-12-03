@@ -71,6 +71,8 @@ $field(J, rank: #1, source: "b") = derivative(t) field(P, rank: #1)$
 
 ### Zed 中编辑正文
 
+`source-section.tex` 和旧样本的 `source-excerpts.tex` 只是原文摘录，不是独立 LaTeX 工程。项目配置将这两个精确文件名按纯文本打开，避免 texlab 把缺少原论文导言区和 bib 配置的摘录报为 `Undefined reference`。这不关闭 Typst 或其他 LaTeX 文件的诊断；已打开的摘录需关闭再打开以重新识别语言。
+
 请将 `modern-nju-thesis` 文件夹作为 Zed 工程打开。仓库的 `.zed/settings.json` 将 Tinymist 入口固定为 `migration-section/main.typ`；编辑和保存 `section.typ` 时也会编译主入口，并输出 `migration-section/build/section.pdf`。首次加入配置后，如旧诊断未清除，执行 Zed 的 `editor: restart language server` 或重新打开工程。
 
 `section.typ` 是被包含的正文，不是独立入口。单独编译会出现缺失前置公式、符号定义、bibliography 和 metadata 引用规则等 7 个诊断。切换到旧样本或正式论文入口时，应同步修改 `.zed/settings.json` 中两处 `typstExtraArgs` 和输出路径。配置只影响本工程，不修改全局 Zed 设置。
