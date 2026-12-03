@@ -7,13 +7,13 @@
       "initialization_options": {
         "typstExtraArgs": ["migration-section/main.typ"],
         "fontPaths": ["fonts"],
-        "exportPdf": "onSave",
+        "exportPdf": "never",
         "outputPath": "$root/migration-section/build/section"
       },
       "settings": {
         "typstExtraArgs": ["migration-section/main.typ"],
         "fontPaths": ["fonts"],
-        "exportPdf": "onSave",
+        "exportPdf": "never",
         "outputPath": "$root/migration-section/build/section"
       }
     }
