@@ -1,0 +1,18 @@
+{
+  "lsp": {
+    "tinymist": {
+      "initialization_options": {
+        "typstExtraArgs": ["migration-section/main.typ"],
+        "fontPaths": ["fonts"],
+        "exportPdf": "onSave",
+        "outputPath": "$root/migration-section/build/section"
+      },
+      "settings": {
+        "typstExtraArgs": ["migration-section/main.typ"],
+        "fontPaths": ["fonts"],
+        "exportPdf": "onSave",
+        "outputPath": "$root/migration-section/build/section"
+      }
+    }
+  }
+}

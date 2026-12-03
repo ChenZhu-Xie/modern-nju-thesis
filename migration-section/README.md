@@ -69,6 +69,12 @@ $field(J, rank: #1, source: "b") = derivative(t) field(P, rank: #1)$
 
 ## 编译和验证
 
+### Zed 中编辑正文
+
+请将 `modern-nju-thesis` 文件夹作为 Zed 工程打开。仓库的 `.zed/settings.json` 将 Tinymist 入口固定为 `migration-section/main.typ`；编辑和保存 `section.typ` 时也会编译主入口，并输出 `migration-section/build/section.pdf`。首次加入配置后，如旧诊断未清除，执行 Zed 的 `editor: restart language server` 或重新打开工程。
+
+`section.typ` 是被包含的正文，不是独立入口。单独编译会出现缺失前置公式、符号定义、bibliography 和 metadata 引用规则等 7 个诊断。切换到旧样本或正式论文入口时，应同步修改 `.zed/settings.json` 中两处 `typstExtraArgs` 和输出路径。配置只影响本工程，不修改全局 Zed 设置。
+
 本轮使用独立 Typst **0.15.1**；没有覆盖 Zed/Tinymist 的原 0.14.2 工具链。retrofit 0.3.0 所需能力比旧编译器新。当前机器默认编译器位于相邻工程的 `.runtime/reference-repos/compiler/typst.exe`。其他机器设置环境变量即可：
 
 ```powershell
