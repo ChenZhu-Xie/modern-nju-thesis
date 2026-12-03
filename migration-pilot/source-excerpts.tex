@@ -1,0 +1,127 @@
+% SOURCE: docs/chapters/chapter2.tex:19-46
+\begin{subequations} \label{eq:Curl-EH}
+	\abovedisplayskip=-8pt
+\begin{align}
+	\hspace{-2.6em}\textcolor{Maroon}{\text{Faraday's law of electromagnetic induction}}\text{:}&\hspace{0.5em} \mathcolor{gray}{\bar{\nabla} \times} \bar{E}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^t} \bar{B}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{-0.9em} &&= - \bar{K}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \label{eq:Curl-EK} \\
+	\hspace{-2.6em}&\epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{1}}} E^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2}\mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^t} B^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota}\mathcolor{gray}{z}} \hspace{-0.9em} &&= - {K}^{\;\!\mathcolor{gray}{t}}_{\;\! \textcolor{Maroon}{\text{f}} \symup{\iota}\mathcolor{gray}{z}}~, \label{eq:curl-EK} \\
+	\hspace{-2.6em}\textcolor{Maroon}{\text{Jefimenko's}} \to \textcolor{Maroon}{\text{Amp\`{e}re-Maxwell circuital law}}\text{:}&\hspace{0.5em} \mathcolor{gray}{\bar{\nabla} \times} \bar{H}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^t} \bar{D}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{-0.9em} &&= \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \label{eq:Curl-H} \\
+	\hspace{-2.6em}&\epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{1}}} H^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2}\mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^t} D^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota}\mathcolor{gray}{z}} \hspace{-0.9em} &&= J^{\;\!\mathcolor{gray}{t}}_{\;\! \textcolor{Maroon}{\text{f}} \symup{\iota}\mathcolor{gray}{z}}~. \label{eq:curl-H}
+\end{align}
+\end{subequations}
+以及 2 个散度假设\Footnote{对于散度\&点积，也可以使用“行向量·列向量”的矩阵乘法，如 $\mathcolor{gray}{\bar{\nabla}^\intercal} \bar{v} = \mathcolor{gray}{\bar{\nabla} \cdot} \bar{v}$。此外，高阶散度/点积（如 \bref{eq:P-b} 中的 $\mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$）原则上也可用 $\mathcolor{gray}{\bar{\nabla} \cdot} ( \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} ) \neq \mathcolor{gray}{( \bar{\nabla} \cdot \bar{\nabla} )} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} = \mathcolor{gray}{\bar{\nabla}^2} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} = \mathcolor{gray}{\nabla^2} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 或 $\mathcolor{gray}{\left( \bar{\nabla} \bar{\nabla} \right)^\intercal} \! \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} = \mathcolor{gray}{\bar{\nabla}} ( \mathcolor{gray}{\bar{\nabla}^\intercal} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} )^\intercal$ 表示，但对于后者中高阶张量$\mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla}}$的转置需要指定（哪）两个\textcolor{Plum}{维度}。此外，\textcolor{Plum}{点积} $\cdot$ 也可视为对应元素积=哈达玛积 $\odot$ 后，再对所有元素求和。}：
+\begin{subequations} \label{eq:Div-DB}
+\begin{align}
+	\hspace{-1.8em} \textcolor{Maroon}{\text{Coulomb's}} \to \textcolor{Maroon}{\text{Gauss's law for electricity}}\text{:}&\hspace{0.5em} \mathcolor{gray}{\bar{\nabla} \cdot} \bar{D}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{-1.8em} &&\xrightarrow[\text{$\mathcolor{gray}{\bar{\nabla} \cdot} \left( \text{\bref{eq:Curl-H}} \right)$}]{\text{\bref{eq:Div-e-f}}} {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \label{eq:Div-D} \\
+	\hspace{-1.8em} &\hspace{0.5em} \mathcolor{gray}{\nabla^\iota} D^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota}}\mathcolor{gray}{z}} \hspace{-1.8em} &&= {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}~, \label{eq:div-D} \\
+	\hspace{-1.8em} \textcolor{Maroon}{\text{Biot-Savart}} \to \textcolor{Maroon}{\text{Gauss's law for magnetism}}\text{:}&\hspace{0.5em} \mathcolor{gray}{\bar{\nabla} \cdot} \bar{B}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{-1.8em} &&\xrightarrow[\text{$\mathcolor{gray}{\bar{\nabla} \cdot} \left( \text{\bref{eq:Curl-EK}} \right)$}]{\text{\bref{eq:Div-m-f}}} {\kappa}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \label{eq:Div-Bk} \\
+	\hspace{-1.8em} &\hspace{0.5em} \mathcolor{gray}{\nabla^\iota} B^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota}}\mathcolor{gray}{z}} \hspace{-1.8em} &&= {\kappa}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}~. \label{eq:div-Bk}
+\end{align}
+\end{subequations}
+其中，为\textcolor{Plum}{数学}形式对称（以方便引入\textcolor{NavyBlue}{相对论效应}和检验其\textcolor{Plum}{协变}性\cite{lakhtakiaCovariancesInvariancesMaxwell1995,chen-zhuChenZhuxieUndergraduate_courses2024}），和\textcolor{NavyBlue}{物理}上不排除可能存在的磁单极子，除自由电（荷/流）源${\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}, \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}$外，还添加了自由磁（荷/流）源${\kappa}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}, \bar{K}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}$\cite{lakhtakiaCovariancesInvariancesMaxwell1995}。这 4 个自由源（体密度）项，满足 2 个\textcolor{Plum}{连续}性假设\cite{mackayElectromagneticAnisotropyBianisotropy2019,lakhtakiaCovariancesInvariancesMaxwell1995,chen-zhuChenZhuxieUndergraduate_courses2024}：
+\begin{subequations} \label{eq:Div-em-f}
+	\abovedisplayskip=-4pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\hspace{-2.5em} \textcolor{Maroon}{\text{Continuity for free electric charge}}\text{:}&\hspace{0.5em} \mathcolor{gray}{\bar{\nabla} \cdot} \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^t} {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \hspace{-4.0em} &&= 0 \label{eq:Div-e-f} \\
+	\hspace{-2.5em} &\hspace{0.5em} \mathcolor{gray}{\nabla^\iota} J^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}} \mathcolor{gray}{\symup{\iota}}\mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^t} {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \hspace{-4.0em} &&= 0~, \label{eq:div-e-f} \\
+	\hspace{-2.5em} \textcolor{Maroon}{\text{Continuity for free magnetic charge}}\text{:}&\hspace{0.5em} \mathcolor{gray}{\bar{\nabla} \cdot} \bar{K}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^t} {\kappa}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \hspace{-4.0em} &&= 0 \label{eq:Div-m-f} \\
+	\hspace{-2.5em} &\hspace{0.5em} \mathcolor{gray}{\nabla^\iota} {K}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}} \mathcolor{gray}{\symup{\iota}}\mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^t} {\kappa}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} \hspace{-4.0em} &&= 0~. \label{eq:div-m-f}
+\end{align}
+
+% SOURCE: docs/chapters/chapter2.tex:105-146
+	\text{wherein}~~~~ {\rho}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}} &= -\hspace{0.2em} \mathcolor{gray}{\bar{\nabla} \cdot} \left( \bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \cdots \right) \label{eq:P-b} \\
+	&= -\hspace{0.2em} \mathcolor{gray}{\nabla^\iota} \left( P^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota}} \mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^{\hat{1}}} Q^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota} \hat{1}} \mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{2}}} O^{\;\!\mathcolor{gray}{t}}_{\;\! \mathcolor{gray}{\symup{\iota} \hat{1} \hat{2}} \mathcolor{gray}{z}} - \cdots \right)~. \label{eq:p-b}
+\end{align}
+\end{subequations}
+
+同样，在安倍环路定律 \bref{eq:Curl-B} 和 \textcolor{Maroon}{电荷守恒}定律 \bref{eq:Div-e} 中，总电流源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 内包含了自由项 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}}$ 和束缚项 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}$\cite{langeMultipoleTheoryHehl2015,raabMultipoleTheoryElectromagnetism2004}，而束缚源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}$ 又由电源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}}$ 和磁源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}}$ 构成，即：
+\begin{subequations} \label{eq:j-fbem}
+	\abovedisplayskip=2pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} &= \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{f}}\mathcolor{gray}{z}} + \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}}~, \label{eq:j=f+b} \\ \text{wherein}~~~~ \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}} &= \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}} + \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}}~. \label{eq:b=e+m}
+\end{align}
+\end{subequations}
+其中，考虑有限区域内\textcolor{Plum}{连续}分布的时变电流源所产生的矢势场 $\bar{A}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$，等价于源全集中于其荷心时，在原点处的永久/自发\textcolor{Plum}{多极}矩和（受到外场如 $\bar{E}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 和/或 $\bar{B}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$、应力场 $\bar{T}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 等后反作用出的）感应\textcolor{Plum}{多极}矩（的各项\textcolor{Plum}{多极}展开之和）之和，朝心外某一场点激发的矢势场\cite{raabMultipoleTheoryElectromagnetism2004,delangeTranslationalInvariancePost2012,chen-zhuChenZhuxieUndergraduate_courses2024}，可分别得到束缚电源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}}$ 和磁源 $\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}}$ 体密度：
+\begin{subequations} \label{eq:J-em}
+	\abovedisplayskip=8pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\text{wherein}~~~~ \bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{e}}\mathcolor{gray}{z}} &= \mathcolor{gray}{\nabla^t} \left( \bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \cdots \right) \label{eq:J-e} \\
+	&= \mathcolor{gray}{\nabla^t} \left( P^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota}\mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^{\hat{1}}} Q^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}} \mathcolor{gray}{z}} + \mathcolor{gray}{\nabla^{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{2}}} O^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}\hat{2}} \mathcolor{gray}{z}} - \cdots \right) \hat{\symup{e}}^i~, \label{eq:j-e} \\
+	\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{m}}\mathcolor{gray}{z}} &= \mathcolor{gray}{\bar{\nabla} \times} \left( \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \cdot} \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} + \cdots \right) \label{eq:J-m} \\
+	&= \epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{1}}} \left( M^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2}\mathcolor{gray}{z}} - \mathcolor{gray}{\nabla^{\hat{3}}} N^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2} \mathcolor{gray}{\hat{3}} \mathcolor{gray}{z}} + \cdots \right) \hat{\symup{e}}^i~. \label{eq:j-m}
+\end{align}
+\end{subequations}
+其中，$\bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 为电/磁偶极矩，$\bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 为电/磁四极矩、$\bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}$ 为电八极矩。
+
+然而，在强度\Footnote{相邻阶\textcolor{Plum}{多极}矩的强度比大约为 $10^{-6} = \left( 2\symup{\pi} \big/ 1\symup{\mu}\text{m} \cdot 1\text{\r{A}} \right)^2$。}上，\textcolor{Plum}{多极}矩的正确分组应是\cite{grahamMultipoleSolutionMacroscopic2000}\Footnote{从同阶磁矩弱于电矩、电子受到的电场力是洛伦兹力的c$\big/v$倍的角度，物质 和 CCD（电荷耦合器件）对电场的响应比对同等量级的磁场的响应大（至少对于高频电磁场=光的相互作用）。然而，电四/磁偶极矩的强度和其造成的影响，不一定比电偶极矩的小\cite{raabMultipoleTheoryElectromagnetism2004,OriginDependenceMaterial}，包括其表面效应、响应的\textcolor{Plum}{线性}和\textcolor{Plum}{非线性}行为\cite{bethuneOpticalQuadrupoleSumfrequency1976}。}:
+\begin{subequations}
+	\abovedisplayskip=8pt
+	\belowdisplayskip=10pt
+\begin{align}
+	\bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{1em} &\ll \hspace{1em} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \hspace{-2.5em} &&\ll \hspace{1em} \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}}, \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \label{eq:PQMON} \\
+	\textcolor{Maroon}{\text{电偶极矩}} \hspace{1em} &\ll \hspace{1em} \textcolor{Maroon}{\text{电偶、磁四极矩}} \hspace{-2.5em} &&\ll \hspace{1em} \textcolor{Maroon}{\text{电八、磁四极矩}} ~.
+\end{align}
+\end{subequations}
+相应地将束缚电流源 \bref{eq:b=e+m} 展开并整理为：
+\begin{subequations}
+	\abovedisplayskip=8pt
+	\belowdisplayskip=10pt
+\begin{align}
+\bar{J}^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}}\mathcolor{gray}{z}} \xrightarrow[\text{\bref{eq:b=e+m}}]{\text{\bref{eq:J-e,eq:J-m}}} \mathcolor{gray}{\nabla^t} \bar{P}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} &- \left( \mathcolor{gray}{\bar{\nabla} \cdot} \mathcolor{gray}{\nabla^t} \bar{\bar{Q}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \times} \bar{M}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \right) \label{eq:J-b} \\ &+ \left[ \mathcolor{gray}{\bar{\nabla}} \mathcolor{gray}{\bar{\nabla} \colon}\! \mathcolor{gray}{\nabla^t} \bar{\bar{\bar{O}}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} - \mathcolor{gray}{\bar{\nabla} \times} \left( \mathcolor{gray}{\bar{\nabla} \cdot}  \bar{\bar{N}}^{\;\!\mathcolor{gray}{t}}_{\;\!\mathcolor{gray}{z}} \right) \right] - \cdots~, \\
+J^{\;\!\mathcolor{gray}{t}}_{\;\!\textcolor{Maroon}{\text{b}} \symup{\iota} \mathcolor{gray}{z}} = \mathcolor{gray}{\nabla^t} P^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota}\mathcolor{gray}{z}} &- \mathcolor{gray}{\nabla^{\hat{1}}} \left( \mathcolor{gray}{\nabla^t} Q^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}} \mathcolor{gray}{z}} - \epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} M^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2}\mathcolor{gray}{z}} \right) \label{eq:j-b} \\ &+ \mathcolor{gray}{\nabla^{\hat{1}}} \mathcolor{gray}{\nabla^{\hat{3}}} \left[ \mathcolor{gray}{\nabla^t} O^{\;\!\mathcolor{gray}{t}}_{\;\! \symup{\iota} \mathcolor{gray}{\hat{1}\hat{3}} \mathcolor{gray}{z}} - \epsilon^{\hphantom{\symup{\iota}\hat{1}}\hat{2}}_{\symup{\iota}\mathcolor{gray}{\hat{1}}} N^{\;\!\mathcolor{gray}{t}}_{\;\! \hat{2} \mathcolor{gray}{\hat{3}} \mathcolor{gray}{z}} \right] - \cdots~.
+
+% SOURCE: docs/chapters/chapter2.tex:159-178
+\begin{align} \label{eq:u}
+	\mathbb{1}_{\mathcolor{gray}{z}} := \mathbb{1} \left( \mathcolor{gray}{z} \right) = ~\left\{~ \begin{aligned}
+		&1 &&, \mathcolor{gray}{z \mathcolor{black}{>} 0} \\
+		&\textcolor{Plum}{\text{undefined}} &&, \mathcolor{gray}{z \mathcolor{black}{=} 0} \\
+		&0 &&, \mathcolor{gray}{z \mathcolor{black}{<} 0} \end{aligned}\right. ~,
+\end{align}
+之和：即使用
+\begin{subequations} \label{eq:u-01}
+	\abovedisplayskip=0pt
+	\belowdisplayskip=8pt
+\begin{align}
+	\leftindex_{\textcolor{Maroon}{1}} {\mathbb{1}}_{\mathcolor{gray}{z}} &= {\mathbb{1}}_{\mathcolor{gray}{z}} ~, \label{eq:u-1} \\
+	\leftindex_{\textcolor{Maroon}{0}} {\mathbb{1}}_{\mathcolor{gray}{z}} &= {\mathbb{1}}_{ - \mathcolor{gray}{z} } ~, \label{eq:u-0}
+\end{align}
+\end{subequations}
+将电荷/流源 $\rho_{\;\!\textcolor{Maroon}{\text{b}}}, J_{\;\!\textcolor{Maroon}{\text{b}}}$ 中的每一个（均暂记为 $X$）暂表达为：
+\abovedisplayskip=6pt
+\belowdisplayskip=8pt
+\begin{align} \label{eq:X-01}
+	X_{\mathcolor{gray}{z}} = \leftindex_{\textcolor{Maroon}{\mathsfit{z}}} {\mathbb{1}}_{\mathcolor{gray}{z}} \leftindex^{\textcolor{Maroon}{\mathsfit{z}}} X_{\mathcolor{gray}{z}} ~~~~, \text{其中} ~~~ \textcolor{Maroon}{\mathsfit{z}} = \textcolor{Maroon}{0,1} ~,
+
+% SOURCE: docs/chapters/chapter2.tex:359-369
+\begin{align} \label{eq:deltasum=0}
+	{\delta}_{\mathcolor{gray}{z}} f_{\mathcolor{gray}{z}} + {\delta}'_{\mathcolor{gray}{z}} g_{\mathcolor{gray}{z}} +
+	{\delta}''_{\mathcolor{gray}{z}} h_{\mathcolor{gray}{z}} = 0 ~,
+\end{align}
+有除“各阶\textcolor{Plum}{奇异}项分别为零”即 \bref{eq:div-e-b-01-deltas} 以外的结论存在。对 \bref{eq:deltasum=0}、$\mathcolor{gray}{z}$ 乘以之、$\mathcolor{gray}{z^2}$ 乘以之，分别沿 $\mathcolor{gray}{z}$ 做跨越过 $\mathcolor{gray}{z} = \mathcolor{gray}{0}$ 定积分，使用分部积分法\cite{delangeElectromagneticBoundaryConditions2013}，有
+\begin{subequations} \label{eq:Intdeltasum=0}
+	\abovedisplayskip=6pt
+\begin{align}
+	f_{\mathcolor{gray}{0}} - g'_{\mathcolor{gray}{0}} + h''_{\mathcolor{gray}{0}} &= 0~, \hspace{1.2em} \Longrightarrow \hspace{1em} f_{\mathcolor{gray}{0}} = g'_{\mathcolor{gray}{0}} = h''_{\mathcolor{gray}{0}} = 0~, \label{eq:intdeltasum=0} \\
+	- g_{\mathcolor{gray}{0}} + h'_{\mathcolor{gray}{0}} &= 0~, \hspace{1.2em} \Longrightarrow \hspace{1em} \hphantom{f_{\mathcolor{gray}{0}} =}~\;\! g_{\mathcolor{gray}{0}} = h'_{\mathcolor{gray}{0}} = 0~, \label{eq:intzdeltasum=0} \\
+	h_{\mathcolor{gray}{0}} &= 0~, \hspace{1.2em} \Longrightarrow \hspace{1em} \hphantom{f_{\mathcolor{gray}{0}} = g_{\mathcolor{gray}{0}} =}~\;\! h_{\mathcolor{gray}{0}} = 0~, \label{eq:intzzdeltasum=0}
+
+% SOURCE: docs/chapters/chapter2.tex:1051-1052
+	{\symup{c}} \epsilon^{\hphantom{\symup{\iota}}\mathcolor{gray}{\dot{1}}\dot{2}}_{\symup{\iota}} \mathcolor{gray}{k^\nabla_{\dot{1}}} \mathcolor{gray}{\underbrace{k^\nabla_{\;\! \check{\symup{\jmath}}}}} &\left[ \xint{\begin{smallmatrix} ~ \\ {}^{}_{\mathcolor{gray}{-}} \\ ~ \end{smallmatrix}}{13}{\varsigma}^{\;\! \mathcolor{gray}{\omega} \hat{1} \;\! \mathcolor{gray}{\overbrace{\check{\symup{\jmath}}}}}_{\;\! \dot{2} \mathcolor{gray}{z} \textcolor{Maroon}{(1)}} \mathcolor{gray}{*} \xint{\mathcolor{gray}{-}}{295}{E}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \hat{1} \mathcolor{gray}{z}} + \xint{\begin{smallmatrix} ~ \\ {}^{}_{\mathcolor{gray}{-}} \\ ~ \end{smallmatrix}}{17}{\eta}^{\;\! \mathcolor{gray}{\omega} \hat{1} \hat{2} \;\! \mathcolor{gray}{\overbrace{\check{\symup{\jmath}}}}}_{\;\! \dot{2} \mathcolor{gray}{z} \textcolor{Maroon}{(2)}} \mathcolor{gray}{*} \left( \xint{\mathcolor{gray}{-}}{295}{E}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \hat{1} \mathcolor{gray}{z}} ~\mathcolor{gray}{\widetilde \circledast}~ \xint{\mathcolor{gray}{-}}{295}{E}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \hat{2} \mathcolor{gray}{z}} \right) + \cdots \right] \label{eq:wave_wkrho} = \\
+	- \mathbb{i} \mathcolor{gray}{\omega} \mathcolor{gray}{\underbrace{k^\nabla_{\;\! \check{\symup{\jmath}}}}} &\left[ \xint{\begin{smallmatrix} ~ \\ {}^{}_{\mathcolor{gray}{-}} \\ ~ \end{smallmatrix}}{16}{\varepsilon}^{\;\! \mathcolor{gray}{\omega} \hat{1} \;\! \mathcolor{gray}{\overbrace{\check{\symup{\jmath}}}}}_{\;\! \symup{\iota} \mathcolor{gray}{z} \textcolor{Maroon}{(1)}} \mathcolor{gray}{*} \xint{\mathcolor{gray}{-}}{295}{E}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \hat{1} \mathcolor{gray}{z}} + ~\xint{{}^{}_{\mathcolor{gray}{-}}}{23}{\chi}^{\;\! \mathcolor{gray}{\omega} \hat{1} \hat{2} \;\! \mathcolor{gray}{\overbrace{\check{\symup{\jmath}}}}}_{\;\! \symup{\iota} \mathcolor{gray}{z} \textcolor{Maroon}{(2)}} \mathcolor{gray}{*} \left( \xint{\mathcolor{gray}{-}}{295}{E}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \hat{1} \mathcolor{gray}{z}} ~\mathcolor{gray}{\widetilde \circledast}~ \xint{\mathcolor{gray}{-}}{295}{E}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \hat{2} \mathcolor{gray}{z}} \right) + \cdots \right]~,
+
+% SOURCE: docs/chapters/chapter3.tex:193-205
+\end{align}
+在这里，给出上述 \bref{eq:E=transition_matrix-Erho-comprehension2} 中各\textcolor{NavyBlue}{场量}所对应的\textcolor{NavyBlue}{物理图像} \bref{fig:sandwich-eigen-matrices}，包括\textcolor{Plum}{输入}/\textcolor{Plum}{输出}/\textcolor{Plum}{过程量} --- 4 个矢量/列向量场 $\xint{\mathcolor{gray}{-}}{25}{\bar{E}}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \textcolor{Maroon}{\Yup} \mathcolor{gray}{z}}, \overline{\xint{\mathcolor{gray}{-}}{16}{\mathtt{G}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \mathcolor{gray}{z}}}, \overline{\xint{\mathcolor{gray}{-}}{16}{\mathtt{G}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \mathcolor{gray}{z_0}}}, \xint{\mathcolor{gray}{-}}{25}{\bar{E}}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \textcolor{Maroon}{\symup{\rho}} \mathcolor{gray}{z_0}}$、\textcolor{Plum}{中间算符} --- 3 个张量/矩阵场 $\overline{\xint{{}^{}_{\mathcolor{gray}{-}}}{10}{\bar{g}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \textcolor{Maroon}{\Yup}}}^{\mathsf{\textcolor{Plum}{T}}}, \overline{\overline{\mathbb{e}^{\mathbb{i} \xint{\begin{smallmatrix} ~ \\ {}^{}_{\mathcolor{gray}{-}} \\ ~ \end{smallmatrix}}{15}{k}_{\symup{z}}^{\;\! \mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}} \left( \mathcolor{gray}{z} - \mathcolor{gray}{z_0} \right)}}}, \overline{\xint{{}^{}_{\mathcolor{gray}{-}}}{10}{\bar{g}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \textcolor{Maroon}{\symup{\rho}}}}^{\textcolor{Plum}{-\mathsf{T}}}$，的实例化对象。
+
+具体来说，\textcolor{PineGreen}{矢量总电场}的\textcolor{Maroon}{傅立叶谱} $\xint{\mathcolor{gray}{-}}{25}{\bar{E}}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \textcolor{Maroon}{\Yup} \mathcolor{gray}{z}}$ 及其\textcolor{gray}{横向}部分 $\xint{\mathcolor{gray}{-}}{25}{\bar{E}}^{\;\!\mathcolor{gray}{\omega}}_{\;\! \textcolor{Maroon}{\symup{\rho}} \mathcolor{gray}{z_0}}$ 和\textcolor{NavyBlue}{含衍射}\textcolor{PineGreen}{本征复振幅}列向量 $\overline{\xint{\mathcolor{gray}{-}}{16}{\mathtt{G}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \mathcolor{gray}{z}}},\overline{\xint{\mathcolor{gray}{-}}{16}{\mathtt{G}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \mathcolor{gray}{z_0}}}$，作为 4 个被计算的\textcolor{Plum}{输入}/\textcolor{Plum}{输出}对象，被 2 个\textcolor{PineGreen}{本征偏振态矩阵场} $\overline{\xint{{}^{}_{\mathcolor{gray}{-}}}{10}{\bar{g}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \textcolor{Maroon}{\Yup}}}^{\mathsf{\textcolor{Plum}{T}}}, \overline{\xint{{}^{}_{\mathcolor{gray}{-}}}{10}{\bar{g}}^{\;\!\mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}}_{\;\! \textcolor{Maroon}{\symup{\rho}}}}^{\textcolor{Plum}{-\mathsf{T}}}$，1 个\textcolor{PineGreen}{传播矩阵场} $\overline{\overline{\mathbb{e}^{\mathbb{i} \xint{\begin{smallmatrix} ~ \\ {}^{}_{\mathcolor{gray}{-}} \\ ~ \end{smallmatrix}}{15}{k}_{\symup{z}}^{\;\! \mathcolor{gray}{\omega} \textcolor{PineGreen}{\pm}} \left( \mathcolor{gray}{z} - \mathcolor{gray}{z_0} \right)}}}$ 这 3 个算子所连接。
+
+\clearpage
+
+\begin{figure}[htbp!]
+	\centering
+	\renewcommand{\mypath}{\Desktop/article_fig/phd_thesis_fig/chapter-03/fig_1.主流程图-half-大论文.pdf}
+	\includegraphics[width=0.9\textwidth]{"\mypath"}
+	\biackcaption[\textbf{The core procedure for computing the optical vector fields between any two sections within an arbitrary $\bar{\bar{\varepsilon}}$ material, i.e., sequentially left-multipling three eigensystem matrix fields in reciprocal space.} 2D Fourier transform(FT) and its inverse(IFT) are used to realize transitions between real and reciprocal spaces. Below the first row, an example is provided for calculating the x, y, z components of the output vector optical field distribution (in the leftmost column). Initial condition: the known x, y components of the input 1064 nm pump (from the rightmost column), incident normally on the 15-mm-long KTP crystal with a 2$^{\circ}$ deviation off its optical axis. The vector pump is composed of vertically polarized $\textcolor{Maroon}{\text{LG}}^{p=2}_{l=50}$ and horizontally polarized $\text{HG}_{6,6}$. ]{-0.7em}{\textbf{计算任意 $\bar{\bar{\varepsilon}}$ 材料内任意两个横截面之间的\textcolor{PineGreen}{矢量光场}的核心过程，即在\textcolor{gray}{倒空间}中顺序左乘三个\textcolor{PineGreen}{本征系统}矩阵场。}配合 2D \textcolor{Plum}{傅立叶正}/\textcolor{Plum}{逆变换}（\textcolor{Plum}{FT}/\textcolor{Plum}{IFT}）以实现\textcolor{gray}{正} $\longleftrightarrow$ \textcolor{gray}{倒空间}的过渡。在第一行下方，提供了一个计算\textcolor{Plum}{输出}\textcolor{PineGreen}{矢量光场}分布的 x,y,z 分量（在最左侧的列中）的示例。\textcolor{Maroon}{初始条件}：\textcolor{Plum}{输入} 1064 nm \textcolor{NavyBlue}{泵浦}的已知 x,y 分量（来自最右侧的列）\textcolor{Plum}{垂直}入射到 15 mm 长的 KTP 晶体上，偏离其\textcolor{PineGreen}{光轴} 2$^{\circ}$。矢量\textcolor{NavyBlue}{泵浦}由\textcolor{PineGreen}{垂直偏振}的 $\text{LG}^{p=2}_{l=50}$ 和\textcolor{PineGreen}{水平极化}的 $\text{HG}_{6,6}$ 组成\\}{fig:sandwich-eigen-matrices}
+\end{figure}

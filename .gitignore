@@ -1,0 +1,5 @@
+/migration-pilot/build/
+/migration-pilot/assets/*.pdf
+/migration-pilot/assets/*.png
+/migration-pilot/assets/*.svg
+__pycache__/

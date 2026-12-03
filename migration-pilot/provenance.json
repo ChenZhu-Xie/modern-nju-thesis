@@ -1,0 +1,47 @@
+{
+  "sources": [
+    {
+      "path": "docs/chapters/chapter2.tex",
+      "sha256": "0538faaf9fab0baf9d4b928f29005a0fe562f9b1040ebc3737839b32a1621a96",
+      "lines": [
+        [
+          19,
+          46
+        ],
+        [
+          105,
+          146
+        ],
+        [
+          159,
+          178
+        ],
+        [
+          359,
+          369
+        ],
+        [
+          1051,
+          1052
+        ]
+      ]
+    },
+    {
+      "path": "docs/chapters/chapter3.tex",
+      "sha256": "72d7970bd8ebd0c5373315f0a7e12f1697d4090b949beb35dde54981d1e20a5f",
+      "lines": [
+        [
+          193,
+          205
+        ]
+      ]
+    }
+  ],
+  "bibliography_keys": [
+    "lakhtakiaCovariancesInvariancesMaxwell1995",
+    "raabMultipoleTheoryElectromagnetism2004",
+    "delangeElectromagneticBoundaryConditions2013",
+    "boydNonlinearOptics2019"
+  ],
+  "figure_sha256": "bda93cf8b53aa1c4e5b8675d1631429ab849d76439dc8a1d6424efea455071f2"
+}

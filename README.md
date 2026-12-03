@@ -1,5 +1,7 @@
 # 南京大学学位论文 modern-nju-thesis
 
+本地博士论文迁移扩展与 8 页验证样章见 [migration-pilot](migration-pilot/README.md)。扩展独立于上游模板，包含语义化数学、脚注和逐次引用反链；通过 `just pilot` 构建。
+
 南京大学毕业论文（设计）的 Typst 模板，能够简洁、快速、持续生成 PDF 格式的毕业论文。[Typst Universe](https://typst.app/universe/package/modern-nju-thesis)
 
 Typst 非官方中文交流群：793548390
