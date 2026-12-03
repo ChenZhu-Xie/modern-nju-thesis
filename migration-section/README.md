@@ -73,11 +73,17 @@ $field(J, rank: #1, source: "b") = derivative(t) field(P, rank: #1)$
 
 `source-section.tex` 和旧样本的 `source-excerpts.tex` 只是原文摘录，不是独立 LaTeX 工程。项目配置将这两个精确文件名按纯文本打开，避免 texlab 把缺少原论文导言区和 bib 配置的摘录报为 `Undefined reference`。这不关闭 Typst 或其他 LaTeX 文件的诊断；已打开的摘录需关闭再打开以重新识别语言。
 
-请将 `modern-nju-thesis` 文件夹作为 Zed 工程打开。仓库的 `.zed/settings.json` 将 Tinymist 诊断入口固定为 `migration-section/main.typ`。项目任务 `Migration sample: save and open PDF` 先保存当前文件，再调用 `scripts/zed-save-open.ps1` 编译主入口、发布 `migration-section/build/section.pdf`，成功后用 Sumatra 打开或激活同一 PDF。即使正文没有修改，再运行任务也会打开 PDF；编译失败会保留错误，不打开旧 PDF。
+请将 `modern-nju-thesis` 文件夹作为 Zed 工程打开。仓库的 `.zed/settings.json` 将 Tinymist 诊断入口固定为 `migration-section/main.typ`。项目任务 `Migration sample: save and open PDF` 先保存当前文件，再调用 `scripts/zed-save-open.ps1` 确保源码映射桥接运行，等待 PDF 和映射就绪，按 Zed 光标位置正向搜索到 Sumatra。编译和映射使用同一个 Tinymist 0.15.12（内嵌 Typst 0.15.1）。没有 Zed 光标环境的手动运行只打开文档。
 
 当前机器的 Typst Ctrl+S 原本绑定全局任务 `Typst / Sumatra: save and jump`，使用了旧论文配置。该任务现已转接到此脚本，保留 `save: current`，所以 Ctrl+S 会执行完整的保存、编译、打开流程。对本工程以外的文件仍转交原桥接命令。全局 tasks 修改前已在 `%APPDATA%/Zed` 备份。其他机器可从命令面板运行上述项目任务，并按需绑定 Ctrl+S；仓库不会自动改写其他机器的全局快捷键。
 
-Tinymist 的自动 PDF 导出设为 `never`，诊断照常运行，由保存任务独占发布 PDF，避免两个编译器同时写同一文件。最新成功记录在 `build/save-open.json`。首次加入配置后，如旧诊断未清除，执行 Zed 的 `editor: restart language server` 或重新打开工程。
+Tinymist 的自动 PDF 导出设为 `never`，诊断照常运行，由常驻桥接独占发布 PDF 和 SyncTeX，避免两个编译器同时写同一文件。`build/section.synctex`、`section.sync.json`、`section.records.local.json` 是必要的定位数据；只保留 PDF 不能反查源码。桥接日志在 `build/section.watch*.log`（当前手动启动实例也可能位于相邻桥接项目 `.runtime/section-watch*.log`），光标跳转日志在相邻工程 `.runtime/forward.log`。首次加入配置后，如旧诊断未清除，执行 Zed 的 `editor: restart language server` 或重新打开工程。
+
+当前机器的脚本使用相邻桥接项目 `.runtime/reference-repos/compiler/tinymist-0.15.12.exe`；它是 Zed 安装版本的同内容副本，增加 `.exe` 扩展名供 Node 启动。可用 `TINYMIST_SECTION_COMPILER` 指定其他位置的同版本 Tinymist。脚本从原桥接 `thesis.local.json` 读取 Python、Poppler 和 Zed 路径，将样本配置写入忽略目录 `build/section.local.json`。`ignorePaths` 排除两个 build 目录，避免生成的 JSON 索引触发编译循环。
+
+在专用 Sumatra 中双击**实际正文文字**反查。正文、公式内的原始文字和脚注正文已经做了真实 SyncTeX 往返测试。PDF 文字块可能覆盖整句中文，所以返回附近列，不能承诺逐字精确。`field` 等函数生成的部分字形可能回到 `extensions/semantics.typ` 的定义位置；自动编号和“返回”文字可能没有源码 span。这里是 Typst 生成内容的定位边界，不应伪装成某一处正文坐标。正文中的引用导航与编辑器源码同步是两套独立功能。
+
+不要在 watcher 运行时用 `just section` / `just section-test` 覆盖它管理的 PDF。要做排版测试，先执行相邻桥接的 `node src/cli.mjs stop <样本绝对路径>/build/section.sync.json`，测试结束后再 Ctrl+S 自动恢复桥接。
 
 `section.typ` 是被包含的正文，不是独立入口。单独编译会出现缺失前置公式、符号定义、bibliography 和 metadata 引用规则等 7 个诊断。切换到旧样本或正式论文入口时，应同步修改 `.zed/settings.json` 中两处 `typstExtraArgs` 和输出路径。配置只影响本工程，不修改全局 Zed 设置。
 
