@@ -102,8 +102,8 @@
   }
 }
 #let margin-tones = (
-  (rule: rgb("4a6f99"), summary: rgb("2d4e73"), empty: rgb("5c7896"), leader: rgb("4a6f99"), fill: rgb("eef3f8")),
-  (rule: rgb("7a8a3e"), summary: rgb("4e5b1e"), empty: rgb("778548"), leader: rgb("7a8a3e"), fill: none),
+  (rule: luma(70%), summary: black, empty: black, leader: rgb("6b85a3"), fill: rgb("eef3f8")),
+  (rule: luma(70%), summary: black, empty: black, leader: luma(68%), fill: none),
 )
 
 #let margin-layer(width: 27mm, summary-width: 8.5mm, gap: 5pt, top: 24mm, bottom: 23mm,
@@ -129,7 +129,7 @@
     let render(audit, tone) = {
       set text(size: 7pt)
       set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
-      let rule-stroke = .5pt + tone.rule
+      let rule-stroke = .4pt + tone.rule
       let summary = if found.len() == 0 {
         text(fill: tone.empty)[0 引]
       } else {
