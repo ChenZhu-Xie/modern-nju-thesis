@@ -13,7 +13,28 @@
 }
 #let audit-edge(source, destination, kind, key) = record("reading-edge", (
   kind: kind, key: key-of(key), source: source.position(), destination: destination.position()))
+#let span-mark(key, edge) = record("reading-span", (key: key-of(key), edge: edge))
 #let collect(body) = {
+  show heading: it => {
+    if it.has("label") {
+      let k = str(it.label)
+      block(sticky: true, breakable: false, width: 100%)[
+        #place(top + left, span-mark(k, "top"))
+        #place(bottom + left, span-mark(k, "bottom"))
+        #it
+      ]
+    } else { it }
+  }
+  show figure: it => {
+    if it.has("label") {
+      let k = str(it.label)
+      block(breakable: false, width: 100%)[
+        #place(top + left, span-mark(k, "top"))
+        #place(bottom + left, span-mark(k, "bottom"))
+        #it
+      ]
+    } else { it }
+  }
   show ref: it => context {
     let matches = query(it.target)
     // Bibliographic @keys become cites downstream and are collected there.
@@ -96,9 +117,9 @@
 }
 
 // Declarative margin request. Measurement and painting never create uses.
-#let margin-note(key, side: right, category: "text", empty: false) = context {
+#let margin-note(key, side: right, category: "text", empty: false, dy: 0pt) = context {
   if uses(key).len() > 0 or empty {
-    record("reading-margin", (key: key-of(key), side: side, category: category))
+    record("reading-margin", (key: key-of(key), side: side, category: category, dy: dy))
   }
 }
 #let margin-tones = (
@@ -120,10 +141,21 @@
   let pad-y = 1.5pt
   let resolved-text-left = if text-left == auto { left-x + width + gutter } else { text-left }
   let resolved-text-right = if text-right == auto { right-x - gutter } else { text-right }
+  let spans = (:)
+  for rec in records("reading-span") {
+    let v = rec.value
+    let pos = rec.location().position()
+    let entry = spans.at(v.key, default: (:))
+    entry.insert(v.edge, pos)
+    spans.insert(v.key, entry)
+  }
   for request in requested {
     let info = request.value
     let origin = request.location().position()
-    let side = if info.side == "outside" { if calc.odd(origin.page) { right } else { left } } else { info.side }
+    let sp = spans.at(info.key, default: none)
+    let has-span = sp != none and "top" in sp and "bottom" in sp and sp.top.page == sp.bottom.page
+    let anchor-page = if has-span { sp.top.page } else if sp != none and "top" in sp { sp.top.page } else { origin.page }
+    let side = if info.side == "outside" { if calc.odd(anchor-page) { right } else { left } } else { info.side }
     let found = uses(info.key)
     let pages = found.map(m => m.location().page()).dedup()
     let render(audit, tone) = {
@@ -171,15 +203,22 @@
     }
     let size = measure(render(false, tones.first()), width: width)
     assert(size.height <= page-height - top - bottom, message: "Margin note exceeds a page: " + info.key)
-    let p = origin.page
+    let p = anchor-page
     let lane = str(p) + repr(side)
-    let anchor-y = origin.y + 3.5pt
-    let ideal-y = if info.category in ("equation", "bibliography") {
+    let dy-adj = info.at("dy", default: 0pt)
+    let anchor-y = if has-span {
+      (sp.top.y + sp.bottom.y) / 2 + dy-adj
+    } else if sp != none and "top" in sp {
+      sp.top.y + 3.5pt + dy-adj
+    } else {
+      origin.y + dy-adj
+    }
+    let ideal-y = if has-span or (sp != none and "top" in sp) {
       anchor-y - size.height / 2
     } else {
-      origin.y
+      origin.y + dy-adj
     }
-    let y = calc.max(top, ideal-y, bottom-by-lane.at(lane, default: top))
+    let y = calc.max(top - 6pt, ideal-y, bottom-by-lane.at(lane, default: top - 6pt))
     while y + size.height > page-height - bottom {
       p += 1
       assert(p <= final-page, message: "Margin overflow requires an additional page: " + info.key)
@@ -192,7 +231,7 @@
     if p == current {
       let tone = tones.at(calc.rem(lane-idx, tones.len()))
       let x = if side == left { left-x } else { right-x }
-      if p == origin.page and calc.abs(y - ideal-y) > leader-threshold {
+      if p == anchor-page and calc.abs(y - ideal-y) > leader-threshold {
         let has-fill = tone.at("fill", default: none) != none
         let sum-w = if has-fill { 0pt } else {
           measure({
@@ -201,7 +240,7 @@
             if found.len() == 0 { [0 引] } else { [#found.len() 引#linebreak()#pages.len() 页] }
           }, width: summary-width - rule-inset).width
         }
-        let y-item = anchor-y
+        let y-item = if has-span or (sp != none and "top" in sp) { anchor-y } else { origin.y + 3.5pt + dy-adj }
         let y-note = y + size.height / 2
         let (x-item, x-note) = if side == left {
           let rule-x = left-x + width - pad-x - summary-width
@@ -237,7 +276,7 @@
       }
       place(std.top + left, dx: x, dy: y)[
         #record("reading-margin-box", (key: info.key, page: p,
-          x: x, y: y, width: width, height: size.height, origin-page: origin.page))
+          x: x, y: y, width: width, height: size.height, origin-page: anchor-page))
         #render(true, tone)
       ]
     }

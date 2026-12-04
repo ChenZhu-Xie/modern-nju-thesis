@@ -1,6 +1,6 @@
 // Narrow, tested adapter for numeric CSL grids. Retains Typst's rich content.
 // Sorting uses the MIT-licensed retrofit 0.3.0 WASM; see vendor/retrofit.
-#import "reading.typ": records, record, margin-note
+#import "reading.typ": records, record, margin-note, span-mark
 #let sorter = plugin("vendor/retrofit/retrofit.wasm")
 #let bibliography-backlinks(read: none, body) = {
   show bibliography: bib => context {
@@ -21,8 +21,12 @@
         let key = ordered.at(index)
         record("reading-bib-row", (key: key, index: index))
         margin-note(key, side: if calc.even(index) { left } else { right }, category: "bibliography", empty: true)
+        block(width: 100%, inset: 0pt, spacing: 0pt)[
+          #place(top + left, span-mark(key, "top"))
+          #place(bottom + left, span-mark(key, "bottom"))
+          #cell
+        ]
       }
-      cell
     }
     bib
     context assert(row-counter.get().first() == ordered.len(), message: "CSL layout changed; bibliography backlinks not attached")
