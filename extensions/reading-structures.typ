@@ -6,11 +6,15 @@
     let base = if prefix == auto {
       str(counter(heading).get().first()) + "." + str(eq-counter.get().first())
     } else { prefix }
-    if id != none { target(id, [式], number: base, kind: "equation-group"); margin-note(id, category: "equation", empty: true) }
+    if id != none {
+      target(id, [式], number: base, kind: "equation-group")
+      if rows.len() == 0 { margin-note(id, side: left, category: "equation", empty: true) }
+    }
     let cells = ()
     for (i, row) in rows.enumerate() {
       let n = base + if numbered { numbering("a", i+1) } else { "" }
       cells.push([
+        #if i == 0 and id != none { margin-note(id, side: left, category: "equation", empty: true) }
         #record("reading-equation-row", (id: row.id, number: n))
         #if row.id != none {
           target(row.id, [式], number: n, kind: "equation")

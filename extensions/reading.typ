@@ -102,8 +102,8 @@
   }
 }
 #let margin-tones = (
-  (rule: rgb("9978b0"), summary: rgb("624678"), empty: rgb("8f76a3"), leader: rgb("9978b0")),
-  (rule: luma(70%), summary: luma(40%), empty: luma(56%), leader: luma(68%)),
+  (rule: rgb("4a6f99"), summary: rgb("2d4e73"), empty: rgb("5c7896"), leader: rgb("4a6f99"), fill: rgb("eef3f8")),
+  (rule: rgb("7a8a3e"), summary: rgb("4e5b1e"), empty: rgb("778548"), leader: rgb("7a8a3e"), fill: none),
 )
 
 #let margin-layer(width: 26mm, summary-width: 7.5mm, gap: 5pt, top: 24mm, bottom: 23mm,
@@ -116,6 +116,8 @@
   let final-page = if endings.len() > 0 { endings.last().location().page() } else { 1 }
   let current = here().page()
   let rule-inset = 2.5pt
+  let pad-x = 2pt
+  let pad-y = 1.5pt
   let resolved-text-left = if text-left == auto { left-x + width + gutter } else { text-left }
   let resolved-text-right = if text-right == auto { right-x - gutter } else { text-right }
   for request in requested {
@@ -127,7 +129,7 @@
     let render(audit, tone) = {
       set text(size: 7pt)
       set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
-      let rule-stroke = .4pt + tone.rule
+      let rule-stroke = .5pt + tone.rule
       let summary = if found.len() == 0 { [] } else {
         text(fill: tone.summary)[#found.len() 次#linebreak()#pages.len() 页]
       }
@@ -136,29 +138,41 @@
       } else {
         backlink-pages(info.key, found, category: info.category, audit: audit)
       }
-      block(width: width, if side == left {
-        grid(
-          columns: (1fr, summary-width),
-          align: (right + horizon, left + horizon),
-          stroke: none,
-          grid.cell(stroke: (right: rule-stroke), inset: (left: 0pt, right: rule-inset, y: 0pt), entries),
-          grid.cell(inset: (left: rule-inset, right: 0pt, y: 0pt), summary),
-        )
-      } else {
-        grid(
-          columns: (summary-width, 1fr),
-          align: (right + horizon, left + horizon),
-          stroke: none,
-          grid.cell(stroke: (right: rule-stroke), inset: (left: 0pt, right: rule-inset, y: 0pt), summary),
-          grid.cell(inset: (left: rule-inset, right: 0pt, y: 0pt), entries),
-        )
-      })
+      block(
+        width: width,
+        fill: tone.at("fill", default: none),
+        radius: 1.5pt,
+        inset: (x: pad-x, y: pad-y),
+        if side == left {
+          grid(
+            columns: (1fr, summary-width),
+            align: (right + horizon, left + horizon),
+            stroke: none,
+            grid.cell(stroke: (right: rule-stroke), inset: (left: 0pt, right: rule-inset, y: 0pt), entries),
+            grid.cell(inset: (left: rule-inset, right: 0pt, y: 0pt), summary),
+          )
+        } else {
+          grid(
+            columns: (summary-width, 1fr),
+            align: (right + horizon, left + horizon),
+            stroke: none,
+            grid.cell(stroke: (right: rule-stroke), inset: (left: 0pt, right: rule-inset, y: 0pt), summary),
+            grid.cell(inset: (left: rule-inset, right: 0pt, y: 0pt), entries),
+          )
+        },
+      )
     }
     let size = measure(render(false, tones.first()), width: width)
     assert(size.height <= page-height - top - bottom, message: "Margin note exceeds a page: " + info.key)
     let p = origin.page
     let lane = str(p) + repr(side)
-    let y = calc.max(top, origin.y, bottom-by-lane.at(lane, default: top))
+    let anchor-y = origin.y + 3.5pt
+    let ideal-y = if info.category in ("equation", "bibliography") {
+      anchor-y - size.height / 2
+    } else {
+      origin.y
+    }
+    let y = calc.max(top, ideal-y, bottom-by-lane.at(lane, default: top))
     while y + size.height > page-height - bottom {
       p += 1
       assert(p <= final-page, message: "Margin overflow requires an additional page: " + info.key)
@@ -171,23 +185,36 @@
     if p == current {
       let tone = tones.at(calc.rem(lane-idx, tones.len()))
       let x = if side == left { left-x } else { right-x }
-      if p == origin.page and calc.abs(y - origin.y) > leader-threshold {
-        let sum-w = if found.len() == 0 { 0pt } else {
+      if p == origin.page and calc.abs(y - ideal-y) > leader-threshold {
+        let has-fill = tone.at("fill", default: none) != none
+        let sum-w = if found.len() == 0 or has-fill { 0pt } else {
           measure({
             set text(size: 7pt)
             set par(leading: 2.5pt)
             [#found.len() 次#linebreak()#pages.len() 页]
           }, width: summary-width - rule-inset).width
         }
-        let y-item = origin.y + 3.5pt
+        let y-item = anchor-y
         let y-note = y + size.height / 2
         let (x-item, x-note) = if side == left {
-          let rule-x = left-x + width - summary-width
-          let note-edge = if found.len() == 0 { rule-x } else { calc.min(left-x + width, rule-x + rule-inset + sum-w + 1.5pt) }
+          let rule-x = left-x + width - pad-x - summary-width
+          let note-edge = if has-fill {
+            left-x + width
+          } else if found.len() == 0 {
+            rule-x
+          } else {
+            calc.min(left-x + width - pad-x, rule-x + rule-inset + sum-w + 1.5pt)
+          }
           (resolved-text-left - 1.5pt, note-edge)
         } else {
-          let rule-x = right-x + summary-width
-          let note-edge = if found.len() == 0 { rule-x } else { calc.max(right-x, rule-x - rule-inset - sum-w - 1.5pt) }
+          let rule-x = right-x + pad-x + summary-width
+          let note-edge = if has-fill {
+            right-x
+          } else if found.len() == 0 {
+            rule-x
+          } else {
+            calc.max(right-x + pad-x, rule-x - rule-inset - sum-w - 1.5pt)
+          }
           (resolved-text-right + 1.5pt, note-edge)
         }
         let min-x = calc.min(x-item, x-note)
@@ -199,7 +226,7 @@
         let mx = (sx + ex) / 2
         place(std.top + left, dx: min-x, dy: min-y,
           curve(
-            stroke: (paint: tone.leader, thickness: .4pt),
+            stroke: (paint: tone.leader, thickness: .45pt),
             curve.move((sx, sy)),
             curve.cubic((mx, sy), (mx, ey), (ex, ey)),
           )
