@@ -160,7 +160,7 @@ def main():
         data = run(args.compiler,source,output)
         reports[f'uncited-{style}'] = check(output,data,False)
         doc = pdf.open(output)
-        assert sum(p.get_text().count('未被引用') for p in doc)==7
+        assert sum(p.get_text().count('0 引') for p in doc)==7
         assert reports[f'uncited-{style}']['margin_notes']==7
     (build/'validation.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(reports,ensure_ascii=False,indent=2))

@@ -79,7 +79,7 @@
       let headings = query(selector(heading).before(loc)).filter(h => h.outlined)
       if headings.len() > 0 { text(fill: gray, [（#headings.last().body）]) }
     }
-    if i < found.len() - 1 { [, ] }
+    if i < found.len() - 1 { [, ] } else { [.] }
   }
 }
 
@@ -106,8 +106,8 @@
   (rule: rgb("7a8a3e"), summary: rgb("4e5b1e"), empty: rgb("778548"), leader: rgb("7a8a3e"), fill: none),
 )
 
-#let margin-layer(width: 26mm, summary-width: 7.5mm, gap: 5pt, top: 24mm, bottom: 23mm,
-                  left-x: 6mm, right-x: 178mm, gutter: 4mm, text-left: auto, text-right: auto,
+#let margin-layer(width: 27mm, summary-width: 8.5mm, gap: 5pt, top: 24mm, bottom: 23mm,
+                  left-x: 5mm, right-x: 178mm, gutter: 4mm, text-left: auto, text-right: auto,
                   leader-threshold: 2.5pt, tones: margin-tones, page-height: 297mm) = context {
   let bottom-by-lane = (:)
   let count-by-lane = (:)
@@ -115,7 +115,7 @@
   let endings = records("reading-end")
   let final-page = if endings.len() > 0 { endings.last().location().page() } else { 1 }
   let current = here().page()
-  let rule-inset = 2.5pt
+  let rule-inset = 5.5pt
   let pad-x = 2pt
   let pad-y = 1.5pt
   let resolved-text-left = if text-left == auto { left-x + width + gutter } else { text-left }
@@ -130,11 +130,13 @@
       set text(size: 7pt)
       set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
       let rule-stroke = .5pt + tone.rule
-      let summary = if found.len() == 0 { [] } else {
+      let summary = if found.len() == 0 {
+        text(fill: tone.empty)[0 引]
+      } else {
         text(fill: tone.summary)[#found.len() 次#linebreak()#pages.len() 页]
       }
       let entries = if found.len() == 0 {
-        text(fill: tone.empty)[未被引用]
+        []
       } else {
         backlink-pages(info.key, found, category: info.category, audit: audit)
       }
@@ -187,11 +189,11 @@
       let x = if side == left { left-x } else { right-x }
       if p == origin.page and calc.abs(y - ideal-y) > leader-threshold {
         let has-fill = tone.at("fill", default: none) != none
-        let sum-w = if found.len() == 0 or has-fill { 0pt } else {
+        let sum-w = if has-fill { 0pt } else {
           measure({
             set text(size: 7pt)
             set par(leading: 2.5pt)
-            [#found.len() 次#linebreak()#pages.len() 页]
+            if found.len() == 0 { [0 引] } else { [#found.len() 次#linebreak()#pages.len() 页] }
           }, width: summary-width - rule-inset).width
         }
         let y-item = anchor-y
@@ -200,8 +202,6 @@
           let rule-x = left-x + width - pad-x - summary-width
           let note-edge = if has-fill {
             left-x + width
-          } else if found.len() == 0 {
-            rule-x
           } else {
             calc.min(left-x + width - pad-x, rule-x + rule-inset + sum-w + 1.5pt)
           }
@@ -210,8 +210,6 @@
           let rule-x = right-x + pad-x + summary-width
           let note-edge = if has-fill {
             right-x
-          } else if found.len() == 0 {
-            rule-x
           } else {
             calc.max(right-x + pad-x, rule-x - rule-inset - sum-w - 1.5pt)
           }
