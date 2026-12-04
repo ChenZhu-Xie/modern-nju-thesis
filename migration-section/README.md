@@ -23,7 +23,7 @@
 | [GabrielDTB/basalt-backlinks](https://github.com/GabrielDTB/basalt-backlinks/tree/374dfcbe6c78f67d89e4529cffdcb1bfd8f66a2b) | 利用 show rule 自动观察原生 label 链接。我们也收集原生 `@ref`、`link(<label>)` 与 cite，但把标记与可见链接放在同一个 box 中，避免行尾标记漂移；返回链接使用 location，不再次收集而形成递归。没有引入该包。 |
 | [xkevio/retrofit](https://github.com/xkevio/retrofit/tree/0b8f55cc75e507640efaebdc7fb40ea7f8a3ec4c) | 原生 bibliography 的排序必须与键对应。采用 0.3.0 的 WASM 排序插件，保留原生条目、DOI 和格式；自己编写数字型 CSL 行适配器。没有沿用默认的按页去重，仍逐次返回。MIT 许可和哈希在 vendor 目录。 |
 | [inspiros/typst-deixis](https://github.com/inspiros/typst-deixis/tree/9da1a8bcde870c37a0018440101a43eb450ba6d5) | 注记声明、测量、排布、绘制应分离，密集边注必须处理碰撞和溢出。当前实现了窄范围 A4 双边栏分配器：只向已有后续页延展、空间不足明确失败、测量不生成引用事件。没有引入其完整包，也没有宣称已经重现其全部自适应排版能力。 |
-| [Jinwen-XU/cleveref-forward](https://github.com/Jinwen-XU/cleveref-forward/tree/3b03cc4a13c5ef86d6855efa66abb98e9c545cf3) | 区分“在哪里用到”和“被哪一节用到”。默认采用页码与出现序号；`backlinks(details: true)` 另外展示来源标题。每个公式行有独立目标，避免只在整个数学环境末尾挂一个反链。没有复制 LaTeX 补丁机制。 |
+| [Jinwen-XU/cleveref-forward](https://github.com/Jinwen-XU/cleveref-forward/tree/3b03cc4a13c5ef86d6855efa66abb98e9c545cf3) | 区分“在哪里用到”和“被哪一节用到”。默认按页交替着色的极简页码列表；`backlinks(details: true)` 另外展示来源标题。每个公式行有独立目标，避免只在整个数学环境末尾挂一个反链。没有复制 LaTeX 补丁机制。 |
 
 这些项目解决不同层面的问题，简单把四套机制同时套上去会重复计数。现在由一个收集器维护引用事实，再分别生成边注、内联返回和目录导航。
 
@@ -32,7 +32,7 @@
 | 原文件 / 能力 | Typst 实现 | 样本实际使用 |
 | --- | --- | --- |
 | `amseqfloatbackref.sty`：公式/子式/组、逗号多目标、数学内部引用 | `equation-group`、`xref`、原生 `@`；独立行目标与右边注 | 原小节全部公式；末组箭头上下引用；附录再次引用组和行 |
-| 同页多次、跨页、次数、逐次返回、按页换色 | `reading-use` 事件 + `backlinks` | 同一式、文本锚点、同一文献重复与跨页引用；页码后 `·n` 为该目标的第 n 次出现 |
+| 同页多次、跨页、次数、逐次返回、按页换色 | `reading-use` 事件 + `backlinks` | 同一式、文本锚点、同一文献重复与跨页引用；按页交替着色的极简页码列表，统计次数/页数分列竖线内侧，边注错位时自动牵引连线 |
 | 单语/双语图、表、左边注、图表顶部定位、题内引用 | 原生 figure + `reading-figure` | 附录单语图、双语图、表；图题引用公式、表题引用文字定义 |
 | 章节左边注 | `margin-note(..., side: left, category: "heading")` | 主文与附录章、节、小节、细分标题 |
 | `textbackref.sty`：`blabel`、`bypertarget`、`byperref` | `target`、`text-target`、`byperref`；亦支持原生 label 链接 | 原脚注引用符号定义；算符锚点任意文本链接及未引用状态 |

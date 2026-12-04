@@ -57,29 +57,41 @@
 }
 #let byperref(key, body) = link(label(key-of(key)), body)
 
+#let backlink-alt-colors = (
+  equation: rgb("73449b"),
+  figure: rgb("a66b00"),
+  bibliography: rgb("a12b78"),
+  heading: rgb("785240"),
+  text: rgb("b96122"),
+)
+
+#let backlink-pages(key, found, category: "text", details: false, audit: true) = {
+  let pages = found.map(m => m.location().page()).dedup()
+  let alt = backlink-alt-colors.at(category, default: rgb("785240"))
+  for (i, use) in found.enumerate() {
+    let loc = use.location()
+    let shade = if calc.even(pages.position(p => p == loc.page())) { palette.return-link } else { alt }
+    box(context {
+      if audit { audit-edge(here(), loc, "backward", key) }
+      link(loc, text(fill: shade, page-text(loc)))
+    })
+    if details {
+      let headings = query(selector(heading).before(loc)).filter(h => h.outlined)
+      if headings.len() > 0 { text(fill: gray, [（#headings.last().body）]) }
+    }
+    if i < found.len() - 1 { [, ] }
+  }
+}
+
 #let backlinks(key, category: "text", empty: [未被引用], details: false, audit: true) = context {
   let found = uses(key)
   set text(size: 7pt)
   set par(first-line-indent: 0pt, leading: 2.5pt, justify: false)
   if found.len() == 0 { text(fill: gray, empty) } else {
     let pages = found.map(m => m.location().page()).dedup()
-    let alt = (equation: rgb("73449b"), figure: rgb("a66b00"),
-      bibliography: rgb("a12b78"), heading: rgb("785240"), text: rgb("b96122")).at(category, default: rgb("785240"))
     text(fill: luma(40%), [#found.len() 次 · #pages.len() 页])
     linebreak()
-    for (i, use) in found.enumerate() {
-      let loc = use.location()
-      let shade = if calc.even(pages.position(p => p == loc.page())) { palette.return-link } else { alt }
-      box(context {
-        if audit { audit-edge(here(), loc, "backward", key) }
-        link(loc, text(fill: shade, [#page-text(loc)·#(i+1)]))
-      })
-      if details {
-        let headings = query(selector(heading).before(loc)).filter(h => h.outlined)
-        if headings.len() > 0 { text(fill: gray, [（#headings.last().body）]) }
-      }
-      if i < found.len()-1 { [，] }
-    }
+    backlink-pages(key, found, category: category, details: details, audit: audit)
   }
 }
 
@@ -89,30 +101,60 @@
     record("reading-margin", (key: key-of(key), side: side, category: category))
   }
 }
-#let margin-layer(width: 25mm, gap: 5pt, top: 24mm, bottom: 23mm,
-                  left-x: 6mm, right-x: 179mm, page-height: 297mm) = context {
+#let margin-tones = (
+  (rule: rgb("9978b0"), summary: rgb("624678"), empty: rgb("8f76a3"), leader: rgb("9978b0")),
+  (rule: luma(70%), summary: luma(40%), empty: luma(56%), leader: luma(68%)),
+)
+
+#let margin-layer(width: 26mm, summary-width: 7.5mm, gap: 5pt, top: 24mm, bottom: 23mm,
+                  left-x: 6mm, right-x: 178mm, gutter: 4mm, text-left: auto, text-right: auto,
+                  leader-threshold: 2.5pt, tones: margin-tones, page-height: 297mm) = context {
   let bottom-by-lane = (:)
+  let count-by-lane = (:)
   let requested = records("reading-margin")
   let endings = records("reading-end")
   let final-page = if endings.len() > 0 { endings.last().location().page() } else { 1 }
   let current = here().page()
+  let rule-inset = 2.5pt
+  let resolved-text-left = if text-left == auto { left-x + width + gutter } else { text-left }
+  let resolved-text-right = if text-right == auto { right-x - gutter } else { text-right }
   for request in requested {
     let info = request.value
     let origin = request.location().position()
     let side = if info.side == "outside" { if calc.odd(origin.page) { right } else { left } } else { info.side }
-    let render(audit) = block(width: width, inset: (left: 3pt), stroke: (left: .4pt + luma(70%)))[
-      #set text(size: 7pt)
-      #set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
-      #let targets = query(label(info.key))
-      #if targets.len() == 1 and targets.first().func() == metadata {
-        let value = targets.first().value
-        if type(value) == dictionary and value.at("kind", default: "") in ("equation", "equation-group") {
-          text(fill: luma(40%), [式 #value.number]); linebreak()
-        }
+    let found = uses(info.key)
+    let pages = found.map(m => m.location().page()).dedup()
+    let render(audit, tone) = {
+      set text(size: 7pt)
+      set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
+      let rule-stroke = .4pt + tone.rule
+      let summary = if found.len() == 0 { [] } else {
+        text(fill: tone.summary)[#found.len() 次#linebreak()#pages.len() 页]
       }
-      #backlinks(info.key, category: info.category, audit: audit)
-    ]
-    let size = measure(render(false), width: width)
+      let entries = if found.len() == 0 {
+        text(fill: tone.empty)[未被引用]
+      } else {
+        backlink-pages(info.key, found, category: info.category, audit: audit)
+      }
+      block(width: width, if side == left {
+        grid(
+          columns: (1fr, summary-width),
+          align: (right + horizon, left + horizon),
+          stroke: none,
+          grid.cell(stroke: (right: rule-stroke), inset: (left: 0pt, right: rule-inset, y: 0pt), entries),
+          grid.cell(inset: (left: rule-inset, right: 0pt, y: 0pt), summary),
+        )
+      } else {
+        grid(
+          columns: (summary-width, 1fr),
+          align: (right + horizon, left + horizon),
+          stroke: none,
+          grid.cell(stroke: (right: rule-stroke), inset: (left: 0pt, right: rule-inset, y: 0pt), summary),
+          grid.cell(inset: (left: rule-inset, right: 0pt, y: 0pt), entries),
+        )
+      })
+    }
+    let size = measure(render(false, tones.first()), width: width)
     assert(size.height <= page-height - top - bottom, message: "Margin note exceeds a page: " + info.key)
     let p = origin.page
     let lane = str(p) + repr(side)
@@ -123,13 +165,50 @@
       lane = str(p) + repr(side)
       y = calc.max(top, bottom-by-lane.at(lane, default: top))
     }
+    let lane-idx = count-by-lane.at(lane, default: 0)
+    count-by-lane.insert(lane, lane-idx + 1)
     bottom-by-lane.insert(lane, y + size.height + gap)
     if p == current {
+      let tone = tones.at(calc.rem(lane-idx, tones.len()))
       let x = if side == left { left-x } else { right-x }
+      if p == origin.page and calc.abs(y - origin.y) > leader-threshold {
+        let sum-w = if found.len() == 0 { 0pt } else {
+          measure({
+            set text(size: 7pt)
+            set par(leading: 2.5pt)
+            [#found.len() 次#linebreak()#pages.len() 页]
+          }, width: summary-width - rule-inset).width
+        }
+        let y-item = origin.y + 3.5pt
+        let y-note = y + size.height / 2
+        let (x-item, x-note) = if side == left {
+          let rule-x = left-x + width - summary-width
+          let note-edge = if found.len() == 0 { rule-x } else { calc.min(left-x + width, rule-x + rule-inset + sum-w + 1.5pt) }
+          (resolved-text-left - 1.5pt, note-edge)
+        } else {
+          let rule-x = right-x + summary-width
+          let note-edge = if found.len() == 0 { rule-x } else { calc.max(right-x, rule-x - rule-inset - sum-w - 1.5pt) }
+          (resolved-text-right + 1.5pt, note-edge)
+        }
+        let min-x = calc.min(x-item, x-note)
+        let min-y = calc.min(y-item, y-note)
+        let sx = x-item - min-x
+        let sy = y-item - min-y
+        let ex = x-note - min-x
+        let ey = y-note - min-y
+        let mx = (sx + ex) / 2
+        place(std.top + left, dx: min-x, dy: min-y,
+          curve(
+            stroke: (paint: tone.leader, thickness: .4pt),
+            curve.move((sx, sy)),
+            curve.cubic((mx, sy), (mx, ey), (ex, ey)),
+          )
+        )
+      }
       place(std.top + left, dx: x, dy: y)[
         #record("reading-margin-box", (key: info.key, page: p,
           x: x, y: y, width: width, height: size.height, origin-page: origin.page))
-        #render(true)
+        #render(true, tone)
       ]
     }
   }
