@@ -19,6 +19,7 @@
     if it.has("label") {
       let k = str(it.label)
       block(sticky: true, breakable: false, width: 100%)[
+        #set text(top-edge: "bounds", bottom-edge: "bounds")
         #place(top + left, span-mark(k, "top"))
         #place(bottom + left, span-mark(k, "bottom"))
         #it
@@ -28,11 +29,13 @@
   show figure: it => {
     if it.has("label") {
       let k = str(it.label)
-      block(breakable: false, width: 100%)[
+      show figure.caption: cap => block(breakable: false)[
+        #set text(top-edge: "bounds", bottom-edge: "bounds")
         #place(top + left, span-mark(k, "top"))
         #place(bottom + left, span-mark(k, "bottom"))
-        #it
+        #cap
       ]
+      it
     } else { it }
   }
   show ref: it => context {
@@ -159,7 +162,7 @@
     let found = uses(info.key)
     let pages = found.map(m => m.location().page()).dedup()
     let render(audit, tone) = {
-      set text(size: 7pt)
+      set text(size: 7pt, top-edge: "bounds", bottom-edge: "bounds")
       set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
       let rule-stroke = .4pt + tone.rule
       let stat-line(num, unit) = if side == left {

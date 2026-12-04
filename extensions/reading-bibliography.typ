@@ -21,12 +21,14 @@
         let key = ordered.at(index)
         record("reading-bib-row", (key: key, index: index))
         margin-note(key, side: if calc.even(index) { left } else { right }, category: "bibliography", empty: true)
-        block(width: 100%, inset: 0pt, spacing: 0pt)[
+        place(top + left, box[
+          #set text(top-edge: "bounds", bottom-edge: "bounds")
           #place(top + left, span-mark(key, "top"))
           #place(bottom + left, span-mark(key, "bottom"))
-          #cell
-        ]
+          #hide[\[0\]]
+        ])
       }
+      cell
     }
     bib
     context assert(row-counter.get().first() == ordered.len(), message: "CSL layout changed; bibliography backlinks not attached")
