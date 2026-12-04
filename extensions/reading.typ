@@ -89,7 +89,7 @@
   set par(first-line-indent: 0pt, leading: 2.5pt, justify: false)
   if found.len() == 0 { text(fill: gray, empty) } else {
     let pages = found.map(m => m.location().page()).dedup()
-    text(fill: luma(40%), [#found.len() 次 · #pages.len() 页])
+    text(fill: luma(40%), [#found.len() 引 · #pages.len() 页])
     linebreak()
     backlink-pages(key, found, category: category, details: details, audit: audit)
   }
@@ -130,10 +130,15 @@
       set text(size: 7pt)
       set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
       let rule-stroke = .4pt + tone.rule
-      let summary = if found.len() == 0 {
-        text(fill: tone.empty)[0 引]
+      let stat-line(num, unit) = if side == left {
+        [#text(fill: tone.summary)[#num] #text(fill: tone.rule)[#unit]]
       } else {
-        text(fill: tone.summary)[#found.len() 次#linebreak()#pages.len() 页]
+        [#text(fill: tone.rule)[#num] #text(fill: tone.summary)[#unit]]
+      }
+      let summary = if found.len() == 0 {
+        stat-line(0, [引])
+      } else {
+        [#stat-line(found.len(), [引])#linebreak()#stat-line(pages.len(), [页])]
       }
       let entries = if found.len() == 0 {
         []
@@ -193,7 +198,7 @@
           measure({
             set text(size: 7pt)
             set par(leading: 2.5pt)
-            if found.len() == 0 { [0 引] } else { [#found.len() 次#linebreak()#pages.len() 页] }
+            if found.len() == 0 { [0 引] } else { [#found.len() 引#linebreak()#pages.len() 页] }
           }, width: summary-width - rule-inset).width
         }
         let y-item = anchor-y
